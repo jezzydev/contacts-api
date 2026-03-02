@@ -1,0 +1,41 @@
+{
+    "name": "contacts-api",
+    "version": "1.0.0",
+    "description": "Simple Contacts Manager API",
+    "main": "server.js",
+    "scripts": {
+        "dev": "nodemon server",
+        "start": "node server",
+        "lint": "eslint",
+        "lint:fix": "eslint . --fix",
+        "format": "prettier --write"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/jezzydev/contacts-api.git"
+    },
+    "keywords": [
+        "express",
+        "api",
+        "contacts"
+    ],
+    "author": "",
+    "license": "ISC",
+    "type": "module",
+    "bugs": {
+        "url": "https://github.com/jezzydev/contacts-api/issues"
+    },
+    "homepage": "https://github.com/jezzydev/contacts-api#readme",
+    "dependencies": {
+        "express": "^5.2.1"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "eslint": "^10.0.2",
+        "eslint-config-prettier": "^10.1.8",
+        "eslint-plugin-prettier": "^5.5.5",
+        "globals": "^17.4.0",
+        "nodemon": "^3.1.14",
+        "prettier": "^3.8.1"
+    }
+}

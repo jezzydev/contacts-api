@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "name": "John Doe",
+    "email": "john@example.com",
+    "phone": "09171234567",
+    "category": "family",
+    "favorite": true,
+    "createdAt": "2026-02-02T08:23:47.293Z",
+    "updatedAt": "2026-03-02T10:18:50.247Z"
+  },
+  {
+    "id": 2,
+    "name": "Mark Twain II",
+    "email": "marktwain@example.com",
+    "phone": "09171234160",
+    "category": "work",
+    "favorite": false,
+    "createdAt": "2026-03-01T08:23:47.293Z",
+    "updatedAt": "2026-03-02T10:13:37.569Z"
+  },
+  {
+    "id": 4,
+    "name": "Joseph Smith",
+    "email": "joseph@example.com",
+    "phone": "09171234527",
+    "category": "work",
+    "favorite": true,
+    "createdAt": "2026-02-12T08:23:47.293Z",
+    "updatedAt": "2026-02-22T08:23:47.293Z"
+  },
+  {
+    "id": 5,
+    "name": "Zoe Tan",
+    "email": "zoe@example.com",
+    "phone": "09171232567",
+    "category": "personal",
+    "favorite": false,
+    "createdAt": "2026-03-02T09:44:31.919Z",
+    "updatedAt": "2026-03-02T09:44:31.919Z"
+  },
+  {
+    "id": 5,
+    "name": "Maine So",
+    "email": "maine@example.com",
+    "phone": "09171232567",
+    "category": "personal",
+    "favorite": false,
+    "createdAt": "2026-03-02T09:44:31.919Z",
+    "updatedAt": "2026-03-02T09:44:31.919Z"
+  },
+  {
+    "id": 6,
+    "name": "Hazel Sy",
+    "email": "hazel@example.com",
+    "phone": "09171232567",
+    "category": "personal",
+    "favorite": false,
+    "createdAt": "2026-03-02T10:52:41.450Z",
+    "updatedAt": "2026-03-02T10:52:41.450Z"
+  }
+]
