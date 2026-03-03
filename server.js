@@ -12,7 +12,7 @@ app.use(logger);
 
 app.use('/api/contacts', contacts);
 
-app.use('/', () => {
+app.use('/', (req, res) => {
     throw new NotFoundError('Route not found');
 });
 

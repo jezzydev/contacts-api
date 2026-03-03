@@ -4,10 +4,10 @@
     "name": "John Doe",
     "email": "john@example.com",
     "phone": "09171234567",
-    "category": "family",
-    "favorite": true,
+    "category": "personal",
+    "favorite": false,
     "createdAt": "2026-02-02T08:23:47.293Z",
-    "updatedAt": "2026-03-02T10:18:50.247Z"
+    "updatedAt": "2026-03-03T02:07:39.074Z"
   },
   {
     "id": 2,

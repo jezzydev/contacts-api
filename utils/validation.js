@@ -2,7 +2,7 @@ import { ValidationError } from './errors.js';
 
 const isValidName = (name) => {
     if (name) {
-        const regExp = /^[A-Za-z\s]{2,50}$/;
+        const regExp = /^[A-Za-zÀ-ÿ\s]{2,50}$/;
         const trimmed = name.trim();
 
         if (!regExp.test(trimmed)) {
@@ -63,7 +63,7 @@ const isValidID = (id) => {
 const isValidCategory = (category) => {
     const categories = ['personal', 'work', 'family'];
 
-    if (category && !categories.find((c) => c === category)) {
+    if (category && !categories.includes(category)) {
         throw new ValidationError(
             `Invalid category ${category}. Valid categories are: ${categories}`,
         );

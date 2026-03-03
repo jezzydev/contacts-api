@@ -4,41 +4,6 @@ import validation from '../utils/validation.js';
 import { NotFoundError, ValidationError } from '../utils/errors.js';
 const router = express.Router();
 
-//Get all contacts
-router.get('/', async (req, res) => {
-    let contacts = await fileManager.getContacts();
-
-    //filter by category
-    if (req.query.category) {
-        contacts = contacts.filter((c) => c.category === req.query.category);
-    }
-
-    //filter by favorites
-    if (req.query.favorite !== undefined) {
-        contacts = contacts.filter(
-            (c) => c.favorite === JSON.parse(req.query.favorite),
-        );
-    }
-
-    //search name or email
-    if (req.query.search) {
-        const searchUpper = req.query.search.toUpperCase();
-        contacts = contacts.filter(
-            (c) =>
-                c.name.toUpperCase().includes(searchUpper) ||
-                c.email.toUpperCase().includes(searchUpper),
-        );
-    }
-
-    //sort
-    if (req.query.sort) {
-        const sortOrder = req.query.order ?? 'asc';
-        sortContacts(contacts, req.query.sort, sortOrder);
-    }
-
-    res.json(contacts);
-});
-
 function sortContacts(contacts, property, sortOrder) {
     contacts.sort((objA, objB) => {
         const aVal = String(objA[property]);
@@ -75,6 +40,40 @@ router.get('/favorites', async (req, res) => {
     res.json(favorites);
 });
 
+//Get all contacts
+router.get('/', async (req, res) => {
+    let contacts = await fileManager.getContacts();
+
+    //filter by category
+    if (req.query.category) {
+        contacts = contacts.filter((c) => c.category === req.query.category);
+    }
+
+    //filter by favorites
+    if (req.query.favorite !== undefined) {
+        const isFavorite = req.query.favorite === 'true';
+        contacts = contacts.filter((c) => c.favorite === isFavorite);
+    }
+
+    //search name or email
+    if (req.query.search) {
+        const searchLower = req.query.search.toLowerCase();
+        contacts = contacts.filter(
+            (c) =>
+                c.name.toLowerCase().includes(searchLower) ||
+                c.email.toLowerCase().includes(searchLower),
+        );
+    }
+
+    //sort
+    if (req.query.sort) {
+        const sortOrder = req.query.order ?? 'asc';
+        sortContacts(contacts, req.query.sort, sortOrder);
+    }
+
+    res.json(contacts);
+});
+
 //Get existing contact
 router.get('/:id', async (req, res) => {
     const id = validation.isValidID(req.params.id);
@@ -97,9 +96,9 @@ router.post('/', async (req, res) => {
     const favorite = validation.isValidFavorite(req.body.favorite);
     const contacts = await fileManager.getContacts();
 
-    if (contacts.some((c) => c.email === req.body.email)) {
+    if (contacts.some((c) => c.email.toLowerCase() === email.toLowerCase())) {
         throw new ValidationError(
-            `Contact with email ${req.body.email} already exists.`,
+            `Contact with email ${email} already exists.`,
         );
     }
 
@@ -125,17 +124,26 @@ router.post('/', async (req, res) => {
 //update contact
 router.put('/:id', async (req, res) => {
     const id = validation.isValidID(req.params.id);
-    const name = req.body.name ? validation.isValidName(req.body.name) : '';
-    const email = req.body.email ? validation.isValidEmail(req.body.email) : '';
-    const phone = req.body.phone
-        ? validation.isValidPhoneNum(req.body.phone)
-        : '';
-    const category = req.body.category
-        ? validation.isValidCategory(req.body.category)
-        : '';
-    const favorite = req.body.favorite
-        ? validation.isValidFavorite(req.body.favorite)
-        : '';
+    const name =
+        req.body.name !== undefined
+            ? validation.isValidName(req.body.name)
+            : undefined;
+    const email =
+        req.body.email !== undefined
+            ? validation.isValidEmail(req.body.email)
+            : undefined;
+    const phone =
+        req.body.phone !== undefined
+            ? validation.isValidPhoneNum(req.body.phone)
+            : undefined;
+    const category =
+        req.body.category !== undefined
+            ? validation.isValidCategory(req.body.category)
+            : undefined;
+    const favorite =
+        req.body.favorite !== undefined
+            ? validation.isValidFavorite(req.body.favorite)
+            : undefined;
 
     const contacts = await fileManager.getContacts();
     const index = contacts.findIndex((c) => c.id === id);
@@ -144,19 +152,23 @@ router.put('/:id', async (req, res) => {
         throw new NotFoundError(`Contact not found: ${id}`);
     }
 
-    if (contacts.some((c) => c.email === req.body.email && c.id !== id)) {
+    if (
+        contacts.some(
+            (c) => c.email.toLowerCase() === email.toLowerCase() && c.id !== id,
+        )
+    ) {
         throw new ValidationError(
-            `Contact with email ${req.body.email} already exists.`,
+            `Contact with email ${email} already exists.`,
         );
     }
 
     contacts[index] = {
         ...contacts[index],
-        ...(name && { name }),
-        ...(email && { email }),
-        ...(phone && { phone }),
-        ...(category && { category }),
-        ...(favorite && { favorite }),
+        ...(name !== undefined && { name }),
+        ...(email !== undefined && { email }),
+        ...(phone !== undefined && { phone }),
+        ...(category !== undefined && { category }),
+        ...(favorite !== undefined && { favorite }),
         updatedAt: new Date().toISOString(),
     };
 
